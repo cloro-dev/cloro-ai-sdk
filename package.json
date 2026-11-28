@@ -1,7 +1,7 @@
 {
   "name": "@cloro-dev/ai-sdk",
-  "version": "0.3.0",
-  "description": "cloro tools for the Vercel AI SDK: Google and Bing search results with the AI Overview, and answers from ChatGPT, Gemini, Google AI Mode and Bing AI Mode with their sources.",
+  "version": "0.4.0",
+  "description": "cloro tools for the Vercel AI SDK: Google and Bing search results with the AI Overview, and answers from ChatGPT, Gemini, Google AI Mode, Bing AI Mode and Meta AI with their sources.",
   "keywords": [
     "ai",
     "ai-sdk",
@@ -14,6 +14,7 @@
     "ai overview",
     "chatgpt",
     "gemini",
+    "meta ai",
     "cloro"
   ],
   "license": "MIT",
@@ -54,7 +55,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@cloro-dev/cloro": "^0.5.0"
+    "@cloro-dev/cloro": "^0.7.0"
   },
   "peerDependencies": {
     "ai": "^6.0.0 || ^7.0.0",

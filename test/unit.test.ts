@@ -232,6 +232,7 @@ describe("aiAnswer", () => {
     ["gemini", "/v1/monitor/gemini"],
     ["google-ai-mode", "/v1/monitor/aimode"],
     ["bing-ai-mode", "/v1/monitor/bing/aimode"],
+    ["meta-ai", "/v1/monitor/meta-ai"],
   ] as const)("sends %s requests to %s", async (engine, path) => {
     const fn = mockFetch(answerResponse);
     const output = await run(aiAnswer({ engine, country: "gb" }), { prompt: "What is cloro?" });
@@ -249,6 +250,7 @@ describe("aiAnswer", () => {
   it("uses ChatGPT by default and names the engine in the description", () => {
     expect(aiAnswer().description).toContain("ChatGPT");
     expect(aiAnswer({ engine: "bing-ai-mode" }).description).toContain("Bing AI Mode");
+    expect(aiAnswer({ engine: "meta-ai" }).description).toContain("Meta AI");
   });
 
   it("refuses an unknown engine", () => {

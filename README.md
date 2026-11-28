@@ -3,7 +3,7 @@
 [cloro](https://cloro.dev/?utm_source=ai-sdk&utm_medium=byok) tools for the [Vercel AI SDK](https://ai-sdk.dev).
 
 - `webSearch` sends a query to Google or Bing and returns the AI Overview (when the search engine shows one), the top organic results with title, link and snippet, and the ads on the page.
-- `aiAnswer` asks ChatGPT, Gemini, Google AI Mode or Bing AI Mode a question and returns the answer with the sources it cites.
+- `aiAnswer` asks ChatGPT, Gemini, Google AI Mode, Bing AI Mode or Meta AI a question and returns the answer with the sources it cites.
 
 Each tool is a factory that returns an AI SDK `tool()` with a Zod input schema and a typed output.
 
@@ -98,7 +98,7 @@ The model sends `{ prompt }`. The tool returns:
 
 ```ts
 {
-  engine: "chatgpt" | "gemini" | "google-ai-mode" | "bing-ai-mode";
+  engine: "chatgpt" | "gemini" | "google-ai-mode" | "bing-ai-mode" | "meta-ai";
   text: string;
   sources: { title: string; link: string }[];
 }
@@ -108,7 +108,7 @@ The model sends `{ prompt }`. The tool returns:
 | - | - | - | - |
 | `apiKey` | `string` | `CLORO_API_KEY` | Your cloro API key. |
 | `country` | `string` | `"US"` | ISO 3166-1 alpha-2 country code for the request. |
-| `engine` | `"chatgpt" \| "gemini" \| "google-ai-mode" \| "bing-ai-mode"` | `"chatgpt"` | The AI engine to ask. |
+| `engine` | `"chatgpt" \| "gemini" \| "google-ai-mode" \| "bing-ai-mode" \| "meta-ai"` | `"chatgpt"` | The AI engine to ask. |
 
 To give the model more than one engine, make one tool for each engine:
 
@@ -124,6 +124,8 @@ const tools = {
 
 Bing AI Mode accepts a prompt of 3,500 characters or fewer after URL encoding. The tool refuses a longer prompt before it sends the request.
 
+Meta AI accepts a prompt of 10,000 characters or fewer and is not available in CN and RU. Meta AI gives no answer to some product prompts (for example "best X"). The tool then throws the API error, and a retry does not help.
+
 ## Pricing
 
 The tools use the cloro sync endpoints, which wait for the result. A sync request costs the base credits plus 2. The cost of each tool call:
@@ -138,6 +140,7 @@ The tools use the cloro sync endpoints, which wait for the result. A sync reques
 | `aiAnswer({ engine: "gemini" })` | 6 |
 | `aiAnswer({ engine: "google-ai-mode" })` | 6 |
 | `aiAnswer({ engine: "bing-ai-mode" })` | 6 |
+| `aiAnswer({ engine: "meta-ai" })` | 6 |
 
 See [credit pricing](https://cloro.dev/docs/guides/providers?utm_source=ai-sdk&utm_medium=byok) and [plans](https://cloro.dev/pricing/?utm_source=ai-sdk&utm_medium=byok). Each response has the real charge in the `X-Credits-Charged` header.
 

@@ -10,13 +10,14 @@ import {
 } from "./shared.js";
 
 /** The AI engines that {@link aiAnswer} can ask. */
-export type AiEngine = "chatgpt" | "gemini" | "google-ai-mode" | "bing-ai-mode";
+export type AiEngine = "chatgpt" | "gemini" | "google-ai-mode" | "bing-ai-mode" | "meta-ai";
 
 const ENGINE_NAMES: Record<AiEngine, string> = {
   chatgpt: "ChatGPT",
   gemini: "Gemini",
   "google-ai-mode": "Google AI Mode",
   "bing-ai-mode": "Bing AI Mode",
+  "meta-ai": "Meta AI",
 };
 
 /** Bing puts the prompt or query in the page URL. The API refuses a longer encoded text. */
@@ -48,8 +49,8 @@ export function bingPromptLength(prompt: string): number {
 }
 
 /**
- * Makes a tool that asks one AI engine (ChatGPT, Gemini, Google AI Mode or
- * Bing AI Mode) through the cloro API and returns its answer with the sources
+ * Makes a tool that asks one AI engine (ChatGPT, Gemini, Google AI Mode,
+ * Bing AI Mode or Meta AI) through the cloro API and returns its answer with the sources
  * it cites.
  *
  * @example
@@ -97,6 +98,9 @@ export function aiAnswer(options: AiAnswerOptions = {}): Tool<{ prompt: string }
             );
           }
           response = await client().monitor.bingAimode(params);
+          break;
+        case "meta-ai":
+          response = await client().monitor.metaAi(params);
           break;
       }
       const result = response?.result ?? {};
