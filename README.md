@@ -1,6 +1,6 @@
 # @cloro-dev/ai-sdk
 
-[cloro](https://cloro.dev/?utm_source=ai-sdk&utm_medium=byok) tools for the [Vercel AI SDK](https://ai-sdk.dev).
+[cloro](https://cloro.com/?utm_source=ai-sdk&utm_medium=byok) tools for the [Vercel AI SDK](https://ai-sdk.dev).
 
 - `webSearch` sends a query to Google or Bing and returns the AI Overview (when the search engine shows one), the top organic results with title, link and snippet, and the ads on the page.
 - `aiAnswer` asks ChatGPT, Gemini, Google AI Mode, Bing AI Mode or Meta AI a question and returns the answer with the sources it cites.
@@ -17,7 +17,7 @@ The package supports `ai` 6 and 7, and `zod` 3.25.76 or later and 4.
 
 ## API key
 
-Get an API key in the [cloro dashboard](https://dashboard.cloro.dev/api-keys?utm_source=ai-sdk&utm_medium=byok) and set it in the environment:
+Get an API key in the [cloro dashboard](https://dashboard.cloro.com/api-keys?utm_source=ai-sdk&utm_medium=byok) and set it in the environment:
 
 ```bash
 CLORO_API_KEY=sk_live_...
@@ -142,7 +142,7 @@ The tools use the cloro sync endpoints, which wait for the result. A sync reques
 | `aiAnswer({ engine: "bing-ai-mode" })` | 6 |
 | `aiAnswer({ engine: "meta-ai" })` | 6 |
 
-See [credit pricing](https://cloro.dev/docs/guides/providers?utm_source=ai-sdk&utm_medium=byok) and [plans](https://cloro.dev/pricing/?utm_source=ai-sdk&utm_medium=byok). Each response has the real charge in the `X-Credits-Charged` header.
+See [credit pricing](https://cloro.com/docs/guides/providers?utm_source=ai-sdk&utm_medium=byok) and [plans](https://cloro.com/pricing/?utm_source=ai-sdk&utm_medium=byok). Each response has the real charge in the `X-Credits-Charged` header.
 
 ## Errors
 
@@ -160,7 +160,7 @@ npm run build
 
 ## Links
 
-- [cloro API documentation](https://cloro.dev/docs?utm_source=ai-sdk&utm_medium=byok)
+- [cloro API documentation](https://cloro.com/docs?utm_source=ai-sdk&utm_medium=byok)
 - [cloro Node SDK](https://www.npmjs.com/package/@cloro-dev/cloro), which this package uses
 
 ## License
