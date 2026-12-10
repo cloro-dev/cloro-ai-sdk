@@ -1,6 +1,6 @@
 {
   "name": "@cloro-dev/ai-sdk",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "cloro tools for the Vercel AI SDK: Google and Bing search results with the AI Overview, and answers from ChatGPT, Gemini, Google AI Mode, Bing AI Mode and Meta AI with their sources.",
   "keywords": [
     "ai",
