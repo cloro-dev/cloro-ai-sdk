@@ -128,7 +128,7 @@ Meta AI accepts a prompt of 10,000 characters or fewer and is not available in C
 
 ## Pricing
 
-The tools use the cloro sync endpoints, which wait for the result. A sync request costs the same as an async task. The cost of each tool call:
+The tools use the cloro sync endpoints, which wait for the result. The cost of each tool call:
 
 | Tool call | Credits |
 | - | - |
