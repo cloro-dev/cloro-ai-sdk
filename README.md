@@ -128,19 +128,19 @@ Meta AI accepts a prompt of 10,000 characters or fewer and is not available in C
 
 ## Pricing
 
-The tools use the cloro sync endpoints, which wait for the result. A sync request costs the base credits plus 2. The cost of each tool call:
+The tools use the cloro sync endpoints, which wait for the result. The cost of each tool call:
 
 | Tool call | Credits |
 | - | - |
-| `webSearch()` (with the AI Overview) | 7 (3 for the search, 2 for the AI Overview, 2 for sync) |
-| `webSearch({ includeAiOverview: false })` | 5 |
-| `webSearch({ engine: "bing" })` (with the AI Overview) | 7 (3 for the search, 2 for the AI Overview, 2 for sync) |
-| `webSearch({ engine: "bing", includeAiOverview: false })` | 5 |
-| `aiAnswer({ engine: "chatgpt" })` | 7 |
-| `aiAnswer({ engine: "gemini" })` | 6 |
-| `aiAnswer({ engine: "google-ai-mode" })` | 6 |
-| `aiAnswer({ engine: "bing-ai-mode" })` | 6 |
-| `aiAnswer({ engine: "meta-ai" })` | 6 |
+| `webSearch()` (with the AI Overview) | 5 (3 for the search, 2 for the AI Overview) |
+| `webSearch({ includeAiOverview: false })` | 3 |
+| `webSearch({ engine: "bing" })` (with the AI Overview) | 5 (3 for the search, 2 for the AI Overview) |
+| `webSearch({ engine: "bing", includeAiOverview: false })` | 3 |
+| `aiAnswer({ engine: "chatgpt" })` | 5 |
+| `aiAnswer({ engine: "gemini" })` | 4 |
+| `aiAnswer({ engine: "google-ai-mode" })` | 4 |
+| `aiAnswer({ engine: "bing-ai-mode" })` | 4 |
+| `aiAnswer({ engine: "meta-ai" })` | 4 |
 
 See [credit pricing](https://cloro.com/docs/guides/providers?utm_source=ai-sdk&utm_medium=byok) and [plans](https://cloro.com/pricing/?utm_source=ai-sdk&utm_medium=byok). Each response has the real charge in the `X-Credits-Charged` header.
 
